@@ -1,0 +1,4 @@
+{
+  "environment": "prod-apac",
+  "key": "auth.issuer"
+}

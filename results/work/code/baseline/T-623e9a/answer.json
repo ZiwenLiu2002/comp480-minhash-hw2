@@ -1,0 +1,4 @@
+{
+  "file": "adapters/adyen.py",
+  "value": "https://api.adyen.com/v1"
+}

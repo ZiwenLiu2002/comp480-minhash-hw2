@@ -1,4 +1,11 @@
-results/work/
+results/work/**
+!results/work/*/
+!results/work/*/baseline/
+!results/work/*/content/
+!results/work/*/baseline/*/
+!results/work/*/content/*/
+!results/work/*/baseline/*/answer.json
+!results/work/*/content/*/answer.json
 results_diag/*/work/
 __pycache__/
 *.pyc

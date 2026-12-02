@@ -1,0 +1,4 @@
+{
+  "file": "adapters/paypal.py",
+  "function": "_request"
+}

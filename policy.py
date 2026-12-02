@@ -94,7 +94,7 @@ class TaskIndex:
 
     def add(self, task, answer):
         """Index an answer the verifier accepted, so later duplicates can reuse it."""
-        if self.rule is not None:
+        if self.rule is not None and answer is not None:
             self._insert(task["tid"], task, answer)
 
     def lookup(self, task):
