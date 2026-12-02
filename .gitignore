@@ -1,0 +1,8 @@
+results/work/
+results_diag/*/work/
+__pycache__/
+*.pyc
+logs/
+results_diag/
+run_daily.sh
+results/tickets/baseline_n20.jsonl
