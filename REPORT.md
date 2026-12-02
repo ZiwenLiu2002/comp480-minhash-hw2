@@ -66,7 +66,7 @@ answered from the index (no model call; the reused answer is graded by `verify.p
 agent unchanged, so a miss in `task` is a baseline run and a miss in `both` is a content run.
 `replay.py` walks the stream with the real `TaskIndex`, uses the recorded paired run on a miss
 (plus the lookup time), and indexes its answer if it passed. `run.py --config task|both` runs the
-two configs live.
+two configs live; we did so on two datasets to check the replay (Section 2).
 
 ## 2. Results
 
@@ -121,6 +121,20 @@ lookup plus content processing.
 Task reuse answered 27 of 80 tasks from the index with 0 wrong reuses. Content reuse folded 62 of
 689 tool outputs (6.8% of tool-output characters). Lookup costs 0.17 ms per task and content
 processing 0.68 ms per tool output, against ≈ 10 s and 82 K input tokens for one baseline task.
+
+**Live check of the replay.** We also ran `task` and `both` live with `run.py` on logs and configs
+(first 10 tasks each; `results_live/`):
+
+| Dataset | Config | Reused (replay / live) | Wrong reuses | Acc. (replay / live) | Requests (replay / live) |
+|---|---|---:|---:|---:|---:|
+| logs | Task reuse | 6 / 6 | 0 / 0 | 100% / 100% | 43 / 38 |
+| logs | Both | 6 / 6 | 0 / 0 | 100% / 100% | 44 / 42 |
+| configs | Task reuse | 6 / 6 | 0 / 0 | 100% / 90% | 61 / 48 |
+| configs | Both | 6 / 6 | 0 / 0 | 90% / 100% | 54 / 50 |
+
+The live runs reused exactly the same tasks, all correctly. The remaining differences come from
+agent runs on missed tasks (the one live failure, `T-807878`, was not reused), i.e. the
+run-to-run variance that the replay leaves out.
 
 **Efficiency vs. correctness** (input tokens relative to baseline vs. verified accuracy, one point
 per dataset × config):
@@ -245,9 +259,9 @@ All experiments (baseline and content runs, replay, sweep, tables, figures):
 ```bash
 ./run_all.sh
 ```
-One configuration live, including the reuse configs:
+Live check of the replay (task and both run for real on logs and configs):
 ```bash
-python3 run.py --dataset hosts --config both --limit 10 --rpm 14 --resume
+for d in logs configs; do for c in task both; do python3 run.py --dataset $d --config $c --limit 10 --rpm 14 --out results_live --resume; done; done
 ```
 Tables and figures from `results/`:
 ```bash
