@@ -1,9 +1,0 @@
-{
-  "file": "adapters/adyen.py",
-  "codes": [
-    "REFUSED",
-    "NOT_ENOUGH_BALANCE",
-    "EXPIRED_CARD",
-    "CVC_DECLINED"
-  ]
-}

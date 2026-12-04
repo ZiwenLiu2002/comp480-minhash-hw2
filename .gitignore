@@ -1,11 +1,4 @@
-results/work/**
-!results/work/*/
-!results/work/*/baseline/
-!results/work/*/content/
-!results/work/*/baseline/*/
-!results/work/*/content/*/
-!results/work/*/baseline/*/answer.json
-!results/work/*/content/*/answer.json
+results/work/
 results_diag/*/work/
 __pycache__/
 *.pyc
@@ -13,4 +6,4 @@ __pycache__/
 /results_diag/
 /run_daily.sh
 results/tickets/baseline_n20.jsonl
-results_live/work/
+results_live/

@@ -1,4 +1,0 @@
-{
-  "environment": "prod-eu",
-  "key": "auth.allow_anonymous"
-}

@@ -1,4 +1,0 @@
-{
-  "environment": "dev",
-  "key": "payments.retry_limit"
-}

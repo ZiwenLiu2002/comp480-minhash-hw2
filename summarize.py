@@ -106,7 +106,7 @@ def write_tables(agg, name="summary"):
 
 def fig_efficiency_vs_correctness(agg):
     """Each point is one dataset x config: input tokens relative to baseline vs accuracy."""
-    fig, ax = plt.subplots(figsize=(5.2, 3.6))
+    fig, ax = plt.subplots(figsize=(5.2, 4.0))
     for c in CONFIGS:
         pts = [(agg[d, c]["input_tokens"] / agg[d, "baseline"]["input_tokens"], agg[d, c]["accuracy"])
                for d in DATASETS if (d, c) in agg and (d, "baseline") in agg]
@@ -117,7 +117,7 @@ def fig_efficiency_vs_correctness(agg):
     ax.set_ylabel("Task accuracy (verified)")
     ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
     ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0))
-    ax.legend(loc="lower left", ncol=2)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.18), ncol=4, fontsize=8)
     ax.set_title("Efficiency vs. correctness, one point per dataset", loc="left", color=INK)
     save(fig, "efficiency_vs_correctness")
 
